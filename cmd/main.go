@@ -11,7 +11,7 @@ import (
 
 func main() {
 	// Initialize the application configuration
-	config := &config.AppConfig{}
+	config := config.MustConfig()
 	initDB(config)
 	router := mustSetupRouter()
 	log.Fatal(http.ListenAndServe(config.RunAddress, router))
